@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Loans are read and written from the browser with the generated Supabase client, gated by `RequireSignIn`; the session lives only in the browser, so loaders and SSR cannot read loans.
+- Pure loan rules (grouping borrowers, search, stats, form schema) live in `src/lib/loans.ts`; Supabase calls live in `src/lib/loans-api.ts`, so the rules stay testable without a backend.
+- Every loan read goes through the `["loans"]` query; invalidate it after any write so Home and Users stay in sync.
+- App tables store user IDs as plain UUIDs, never foreign keys to `auth.users` (platform rule).

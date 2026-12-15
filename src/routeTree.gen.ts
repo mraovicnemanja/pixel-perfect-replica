@@ -10,33 +10,73 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AddLoanRouteImport } from './routes/add-loan'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as NewLoanRouteImport } from './routes/new-loan'
+import { Route as UsersRouteImport } from './routes/users'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AddLoanRoute = AddLoanRouteImport.update({
+  id: '/add-loan',
+  path: '/add-loan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewLoanRoute = NewLoanRouteImport.update({
+  id: '/new-loan',
+  path: '/new-loan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UsersRoute = UsersRouteImport.update({
+  id: '/users',
+  path: '/users',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/add-loan': typeof AddLoanRoute
+  '/auth': typeof AuthRoute
+  '/new-loan': typeof NewLoanRoute
+  '/users': typeof UsersRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/add-loan': typeof AddLoanRoute
+  '/auth': typeof AuthRoute
+  '/new-loan': typeof NewLoanRoute
+  '/users': typeof UsersRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/add-loan': typeof AddLoanRoute
+  '/auth': typeof AuthRoute
+  '/new-loan': typeof NewLoanRoute
+  '/users': typeof UsersRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/add-loan' | '/auth' | '/new-loan' | '/users'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/add-loan' | '/auth' | '/new-loan' | '/users'
+  id: '__root__' | '/' | '/add-loan' | '/auth' | '/new-loan' | '/users'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AddLoanRoute: typeof AddLoanRoute
+  AuthRoute: typeof AuthRoute
+  NewLoanRoute: typeof NewLoanRoute
+  UsersRoute: typeof UsersRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +88,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/add-loan': {
+      id: '/add-loan'
+      path: '/add-loan'
+      fullPath: '/add-loan'
+      preLoaderRoute: typeof AddLoanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/new-loan': {
+      id: '/new-loan'
+      path: '/new-loan'
+      fullPath: '/new-loan'
+      preLoaderRoute: typeof NewLoanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/users': {
+      id: '/users'
+      path: '/users'
+      fullPath: '/users'
+      preLoaderRoute: typeof UsersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AddLoanRoute: AddLoanRoute,
+  AuthRoute: AuthRoute,
+  NewLoanRoute: NewLoanRoute,
+  UsersRoute: UsersRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
